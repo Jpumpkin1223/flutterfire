@@ -10,30 +10,30 @@
 
 @implementation PigeonParser
 
-+ (InternalUserCredential *)
++ (PigeonUserCredential *)
     getPigeonUserCredentialFromAuthResult:(nonnull FIRAuthDataResult *)authResult
                         authorizationCode:(nullable NSString *)authorizationCode {
-  return [InternalUserCredential
+  return [PigeonUserCredential
             makeWithUser:[self getPigeonDetails:authResult.user]
       additionalUserInfo:[self getPigeonAdditionalUserInfo:authResult.additionalUserInfo
                                          authorizationCode:authorizationCode]
               credential:[self getPigeonAuthCredential:authResult.credential token:nil]];
 }
 
-+ (InternalUserCredential *)getPigeonUserCredentialFromFIRUser:(nonnull FIRUser *)user {
-  return [InternalUserCredential makeWithUser:[self getPigeonDetails:user]
-                           additionalUserInfo:nil
-                                   credential:nil];
++ (PigeonUserCredential *)getPigeonUserCredentialFromFIRUser:(nonnull FIRUser *)user {
+  return [PigeonUserCredential makeWithUser:[self getPigeonDetails:user]
+                         additionalUserInfo:nil
+                                 credential:nil];
 }
 
-+ (InternalUserDetails *)getPigeonDetails:(nonnull FIRUser *)user {
-  return [InternalUserDetails makeWithUserInfo:[self getPigeonUserInfo:user]
-                                  providerData:[self getProviderData:user.providerData]];
++ (PigeonUserDetails *)getPigeonDetails:(nonnull FIRUser *)user {
+  return [PigeonUserDetails makeWithUserInfo:[self getPigeonUserInfo:user]
+                                providerData:[self getProviderData:user.providerData]];
 }
 
-+ (InternalUserInfo *)getPigeonUserInfo:(nonnull FIRUser *)user {
++ (PigeonUserInfo *)getPigeonUserInfo:(nonnull FIRUser *)user {
   NSString *photoUrlString = user.photoURL.absoluteString;
-  return [InternalUserInfo
+  return [PigeonUserInfo
               makeWithUid:user.uid
                     email:user.email
               displayName:user.displayName
@@ -74,26 +74,25 @@
   return [dataArray copy];
 }
 
-+ (InternalAdditionalUserInfo *)getPigeonAdditionalUserInfo:
-                                    (nonnull FIRAdditionalUserInfo *)userInfo
-                                          authorizationCode:(nullable NSString *)authorizationCode {
-  return [InternalAdditionalUserInfo makeWithIsNewUser:userInfo.isNewUser
-                                            providerId:userInfo.providerID
-                                              username:userInfo.username
-                                     authorizationCode:authorizationCode
-                                               profile:userInfo.profile];
++ (PigeonAdditionalUserInfo *)getPigeonAdditionalUserInfo:(nonnull FIRAdditionalUserInfo *)userInfo
+                                        authorizationCode:(nullable NSString *)authorizationCode {
+  return [PigeonAdditionalUserInfo makeWithIsNewUser:userInfo.isNewUser
+                                          providerId:userInfo.providerID
+                                            username:userInfo.username
+                                   authorizationCode:authorizationCode
+                                             profile:userInfo.profile];
 }
 
-+ (InternalTotpSecret *)getPigeonTotpSecret:(FIRTOTPSecret *)secret {
-  return [InternalTotpSecret makeWithCodeIntervalSeconds:nil
-                                              codeLength:nil
-                            enrollmentCompletionDeadline:nil
-                                        hashingAlgorithm:nil
-                                               secretKey:secret.sharedSecretKey];
++ (PigeonTotpSecret *)getPigeonTotpSecret:(FIRTOTPSecret *)secret {
+  return [PigeonTotpSecret makeWithCodeIntervalSeconds:nil
+                                            codeLength:nil
+                          enrollmentCompletionDeadline:nil
+                                      hashingAlgorithm:nil
+                                             secretKey:secret.sharedSecretKey];
 }
 
-+ (InternalAuthCredential *)getPigeonAuthCredential:(FIRAuthCredential *)authCredential
-                                              token:(NSNumber *_Nullable)token {
++ (PigeonAuthCredential *)getPigeonAuthCredential:(FIRAuthCredential *)authCredential
+                                            token:(NSNumber *_Nullable)token {
   if (authCredential == nil) {
     return nil;
   }
@@ -111,14 +110,14 @@
   NSUInteger nativeId =
       token != nil ? [token unsignedLongValue] : (NSUInteger)[authCredential hash];
 
-  return [InternalAuthCredential makeWithProviderId:authCredential.provider
-                                       signInMethod:authCredential.provider
-                                           nativeId:nativeId
-                                        accessToken:accessToken ?: nil];
+  return [PigeonAuthCredential makeWithProviderId:authCredential.provider
+                                     signInMethod:authCredential.provider
+                                         nativeId:nativeId
+                                      accessToken:accessToken ?: nil];
 }
 
 + (FIRActionCodeSettings *_Nullable)parseActionCodeSettings:
-    (nullable InternalActionCodeSettings *)settings {
+    (nullable PigeonActionCodeSettings *)settings {
   if (settings == nil) {
     return nil;
   }
@@ -142,21 +141,21 @@
   return codeSettings;
 }
 
-+ (InternalIdTokenResult *)parseIdTokenResult:(FIRAuthTokenResult *)tokenResult {
++ (PigeonIdTokenResult *)parseIdTokenResult:(FIRAuthTokenResult *)tokenResult {
   long expirationTimestamp = (long)[tokenResult.expirationDate timeIntervalSince1970] * 1000;
   long authTimestamp = (long)[tokenResult.authDate timeIntervalSince1970] * 1000;
   long issuedAtTimestamp = (long)[tokenResult.issuedAtDate timeIntervalSince1970] * 1000;
 
-  return [InternalIdTokenResult makeWithToken:tokenResult.token
-                          expirationTimestamp:@(expirationTimestamp)
-                                authTimestamp:@(authTimestamp)
-                            issuedAtTimestamp:@(issuedAtTimestamp)
-                               signInProvider:tokenResult.signInProvider
-                                       claims:tokenResult.claims
-                           signInSecondFactor:tokenResult.signInSecondFactor];
+  return [PigeonIdTokenResult makeWithToken:tokenResult.token
+                        expirationTimestamp:@(expirationTimestamp)
+                              authTimestamp:@(authTimestamp)
+                          issuedAtTimestamp:@(issuedAtTimestamp)
+                             signInProvider:tokenResult.signInProvider
+                                     claims:tokenResult.claims
+                         signInSecondFactor:tokenResult.signInSecondFactor];
 }
 
-+ (NSArray *_Nonnull)getManualList:(nonnull InternalUserDetails *)userDetails {
++ (NSArray *_Nonnull)getManualList:(nonnull PigeonUserDetails *)userDetails {
   NSMutableArray *output = [NSMutableArray array];
 
   id userInfoList = [[userDetails userInfo] toList];

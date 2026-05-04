@@ -73,7 +73,7 @@ public class FlutterFirebaseAuthUser
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull Boolean forceRefresh,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalIdTokenResult>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonIdTokenResult>
               result) {
     cachedThreadPool.execute(
         () -> {
@@ -97,7 +97,7 @@ public class FlutterFirebaseAuthUser
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull Map<String, Object> input,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
     AuthCredential credential = PigeonParser.getCredential(input);
@@ -129,9 +129,9 @@ public class FlutterFirebaseAuthUser
   @Override
   public void linkWithProvider(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
-      @NonNull GeneratedAndroidFirebaseAuth.InternalSignInProvider signInProvider,
+      @NonNull GeneratedAndroidFirebaseAuth.PigeonSignInProvider signInProvider,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 
@@ -162,7 +162,7 @@ public class FlutterFirebaseAuthUser
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull Map<String, Object> input,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
     AuthCredential credential = PigeonParser.getCredential(input);
@@ -194,9 +194,9 @@ public class FlutterFirebaseAuthUser
   @Override
   public void reauthenticateWithProvider(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
-      @NonNull GeneratedAndroidFirebaseAuth.InternalSignInProvider signInProvider,
+      @NonNull GeneratedAndroidFirebaseAuth.PigeonSignInProvider signInProvider,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 
@@ -226,7 +226,7 @@ public class FlutterFirebaseAuthUser
   public void reload(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserDetails>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserDetails>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 
@@ -252,7 +252,7 @@ public class FlutterFirebaseAuthUser
   @Override
   public void sendEmailVerification(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
-      @Nullable GeneratedAndroidFirebaseAuth.InternalActionCodeSettings actionCodeSettings,
+      @Nullable GeneratedAndroidFirebaseAuth.PigeonActionCodeSettings actionCodeSettings,
       @NonNull GeneratedAndroidFirebaseAuth.VoidResult result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 
@@ -296,7 +296,7 @@ public class FlutterFirebaseAuthUser
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull String providerId,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 
@@ -326,11 +326,12 @@ public class FlutterFirebaseAuthUser
   }
 
   @Override
+  @SuppressWarnings("deprecation")
   public void updateEmail(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull String newEmail,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserDetails>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserDetails>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 
@@ -369,7 +370,7 @@ public class FlutterFirebaseAuthUser
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull String newPassword,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserDetails>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserDetails>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 
@@ -408,7 +409,7 @@ public class FlutterFirebaseAuthUser
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull Map<String, Object> input,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserDetails>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserDetails>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 
@@ -453,9 +454,9 @@ public class FlutterFirebaseAuthUser
   @Override
   public void updateProfile(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
-      @NonNull GeneratedAndroidFirebaseAuth.InternalUserProfile profile,
+      @NonNull GeneratedAndroidFirebaseAuth.PigeonUserProfile profile,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserDetails>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserDetails>
               result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 
@@ -507,7 +508,7 @@ public class FlutterFirebaseAuthUser
   public void verifyBeforeUpdateEmail(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull String newEmail,
-      @Nullable GeneratedAndroidFirebaseAuth.InternalActionCodeSettings actionCodeSettings,
+      @Nullable GeneratedAndroidFirebaseAuth.PigeonActionCodeSettings actionCodeSettings,
       @NonNull GeneratedAndroidFirebaseAuth.VoidResult result) {
     FirebaseUser firebaseUser = getCurrentUserFromPigeon(app);
 

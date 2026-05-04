@@ -25,7 +25,7 @@ public class FlutterFirebaseTotpMultiFactor
   public void generateSecret(
       @NonNull String sessionId,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalTotpSecret>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonTotpSecret>
               result) {
     MultiFactorSession multiFactorSession =
         FlutterFirebaseMultiFactor.multiFactorSessionMap.get(sessionId);
@@ -38,7 +38,7 @@ public class FlutterFirebaseTotpMultiFactor
                 TotpSecret secret = task.getResult();
                 multiFactorSecret.put(secret.getSharedSecretKey(), secret);
                 result.success(
-                    new GeneratedAndroidFirebaseAuth.InternalTotpSecret.Builder()
+                    new GeneratedAndroidFirebaseAuth.PigeonTotpSecret.Builder()
                         .setCodeIntervalSeconds((long) secret.getCodeIntervalSeconds())
                         .setCodeLength((long) secret.getCodeLength())
                         .setSecretKey(secret.getSharedSecretKey())

@@ -3,14 +3,14 @@
 // found in the LICENSE file.
 #import "firebase_auth_messages.g.h"
 
-@interface InternalMultiFactorInfo (Map)
+@interface PigeonMultiFactorInfo (Map)
 - (NSDictionary *)toList;
 @end
 
-@interface InternalUserDetails (Map)
+@interface PigeonUserDetails (Map)
 - (NSDictionary *)toList;
 @end
 
-@interface InternalUserInfo (Map)
+@interface PigeonUserInfo (Map)
 - (NSDictionary *)toList;
 @end

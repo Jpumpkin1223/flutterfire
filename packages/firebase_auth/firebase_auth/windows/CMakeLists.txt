@@ -24,7 +24,7 @@ list(APPEND PLUGIN_SOURCES
 file(STRINGS "../pubspec.yaml" pubspec_content)
 foreach(line ${pubspec_content})
   string(FIND ${line} "version: " has_version)
-  
+
   if("${has_version}" STREQUAL "0")
     string(FIND ${line} ": " version_start_pos)
     math(EXPR version_start_pos "${version_start_pos} + 2")

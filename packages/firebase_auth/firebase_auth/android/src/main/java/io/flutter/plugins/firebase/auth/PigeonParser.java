@@ -39,17 +39,17 @@ import java.util.Objects;
 
 public class PigeonParser {
   static List<Object> manuallyToList(
-      GeneratedAndroidFirebaseAuth.InternalUserDetails pigeonUserDetails) {
+      GeneratedAndroidFirebaseAuth.PigeonUserDetails pigeonUserDetails) {
     List<Object> output = new ArrayList<>();
     output.add(pigeonUserDetails.getUserInfo().toList());
     output.add(pigeonUserDetails.getProviderData());
     return output;
   }
 
-  static GeneratedAndroidFirebaseAuth.InternalUserCredential parseAuthResult(
+  static GeneratedAndroidFirebaseAuth.PigeonUserCredential parseAuthResult(
       @NonNull AuthResult authResult) {
-    GeneratedAndroidFirebaseAuth.InternalUserCredential.Builder builder =
-        new GeneratedAndroidFirebaseAuth.InternalUserCredential.Builder();
+    GeneratedAndroidFirebaseAuth.PigeonUserCredential.Builder builder =
+        new GeneratedAndroidFirebaseAuth.PigeonUserCredential.Builder();
 
     builder.setAdditionalUserInfo(parseAdditionalUserInfo(authResult.getAdditionalUserInfo()));
     builder.setCredential(parseAuthCredential(authResult.getCredential()));
@@ -58,14 +58,14 @@ public class PigeonParser {
     return builder.build();
   }
 
-  private static GeneratedAndroidFirebaseAuth.InternalAdditionalUserInfo parseAdditionalUserInfo(
+  private static GeneratedAndroidFirebaseAuth.PigeonAdditionalUserInfo parseAdditionalUserInfo(
       AdditionalUserInfo additionalUserInfo) {
     if (additionalUserInfo == null) {
       return null;
     }
 
-    GeneratedAndroidFirebaseAuth.InternalAdditionalUserInfo.Builder builder =
-        new GeneratedAndroidFirebaseAuth.InternalAdditionalUserInfo.Builder();
+    GeneratedAndroidFirebaseAuth.PigeonAdditionalUserInfo.Builder builder =
+        new GeneratedAndroidFirebaseAuth.PigeonAdditionalUserInfo.Builder();
 
     builder.setIsNewUser(additionalUserInfo.isNewUser());
     builder.setProfile(additionalUserInfo.getProfile());
@@ -75,7 +75,7 @@ public class PigeonParser {
     return builder.build();
   }
 
-  static GeneratedAndroidFirebaseAuth.InternalAuthCredential parseAuthCredential(
+  static GeneratedAndroidFirebaseAuth.PigeonAuthCredential parseAuthCredential(
       AuthCredential authCredential) {
     if (authCredential == null) {
       return null;
@@ -84,8 +84,8 @@ public class PigeonParser {
     int authCredentialHashCode = authCredential.hashCode();
     FlutterFirebaseAuthPlugin.authCredentials.put(authCredentialHashCode, authCredential);
 
-    GeneratedAndroidFirebaseAuth.InternalAuthCredential.Builder builder =
-        new GeneratedAndroidFirebaseAuth.InternalAuthCredential.Builder();
+    GeneratedAndroidFirebaseAuth.PigeonAuthCredential.Builder builder =
+        new GeneratedAndroidFirebaseAuth.PigeonAuthCredential.Builder();
 
     builder.setProviderId(authCredential.getProvider());
     builder.setSignInMethod(authCredential.getSignInMethod());
@@ -97,17 +97,17 @@ public class PigeonParser {
     return builder.build();
   }
 
-  static GeneratedAndroidFirebaseAuth.InternalUserDetails parseFirebaseUser(
+  static GeneratedAndroidFirebaseAuth.PigeonUserDetails parseFirebaseUser(
       FirebaseUser firebaseUser) {
     if (firebaseUser == null) {
       return null;
     }
 
-    GeneratedAndroidFirebaseAuth.InternalUserDetails.Builder builder =
-        new GeneratedAndroidFirebaseAuth.InternalUserDetails.Builder();
+    GeneratedAndroidFirebaseAuth.PigeonUserDetails.Builder builder =
+        new GeneratedAndroidFirebaseAuth.PigeonUserDetails.Builder();
 
-    GeneratedAndroidFirebaseAuth.InternalUserInfo.Builder builderInfo =
-        new GeneratedAndroidFirebaseAuth.InternalUserInfo.Builder();
+    GeneratedAndroidFirebaseAuth.PigeonUserInfo.Builder builderInfo =
+        new GeneratedAndroidFirebaseAuth.PigeonUserInfo.Builder();
 
     builderInfo.setDisplayName(firebaseUser.getDisplayName());
     builderInfo.setEmail(firebaseUser.getEmail());
@@ -248,8 +248,9 @@ public class PigeonParser {
     }
   }
 
+  @SuppressWarnings("deprecation")
   static ActionCodeSettings getActionCodeSettings(
-      @NonNull GeneratedAndroidFirebaseAuth.InternalActionCodeSettings pigeonActionCodeSettings) {
+      @NonNull GeneratedAndroidFirebaseAuth.PigeonActionCodeSettings pigeonActionCodeSettings) {
     ActionCodeSettings.Builder builder = ActionCodeSettings.newBuilder();
 
     builder.setUrl(pigeonActionCodeSettings.getUrl());
@@ -278,13 +279,13 @@ public class PigeonParser {
     return builder.build();
   }
 
-  static List<GeneratedAndroidFirebaseAuth.InternalMultiFactorInfo> multiFactorInfoToPigeon(
+  static List<GeneratedAndroidFirebaseAuth.PigeonMultiFactorInfo> multiFactorInfoToPigeon(
       List<MultiFactorInfo> hints) {
-    List<GeneratedAndroidFirebaseAuth.InternalMultiFactorInfo> pigeonHints = new ArrayList<>();
+    List<GeneratedAndroidFirebaseAuth.PigeonMultiFactorInfo> pigeonHints = new ArrayList<>();
     for (MultiFactorInfo info : hints) {
       if (info instanceof PhoneMultiFactorInfo) {
         pigeonHints.add(
-            new GeneratedAndroidFirebaseAuth.InternalMultiFactorInfo.Builder()
+            new GeneratedAndroidFirebaseAuth.PigeonMultiFactorInfo.Builder()
                 .setPhoneNumber(((PhoneMultiFactorInfo) info).getPhoneNumber())
                 .setDisplayName(info.getDisplayName())
                 .setEnrollmentTimestamp((double) info.getEnrollmentTimestamp())
@@ -294,7 +295,7 @@ public class PigeonParser {
 
       } else {
         pigeonHints.add(
-            new GeneratedAndroidFirebaseAuth.InternalMultiFactorInfo.Builder()
+            new GeneratedAndroidFirebaseAuth.PigeonMultiFactorInfo.Builder()
                 .setDisplayName(info.getDisplayName())
                 .setEnrollmentTimestamp((double) info.getEnrollmentTimestamp())
                 .setUid(info.getUid())
@@ -307,19 +308,18 @@ public class PigeonParser {
 
   static List<List<Object>> multiFactorInfoToMap(List<MultiFactorInfo> hints) {
     List<List<Object>> pigeonHints = new ArrayList<>();
-    for (GeneratedAndroidFirebaseAuth.InternalMultiFactorInfo info :
-        multiFactorInfoToPigeon(hints)) {
+    for (GeneratedAndroidFirebaseAuth.PigeonMultiFactorInfo info : multiFactorInfoToPigeon(hints)) {
       pigeonHints.add(info.toList());
     }
     return pigeonHints;
   }
 
-  static GeneratedAndroidFirebaseAuth.InternalActionCodeInfo parseActionCodeResult(
+  static GeneratedAndroidFirebaseAuth.PigeonActionCodeInfo parseActionCodeResult(
       @NonNull ActionCodeResult actionCodeResult) {
-    GeneratedAndroidFirebaseAuth.InternalActionCodeInfo.Builder builder =
-        new GeneratedAndroidFirebaseAuth.InternalActionCodeInfo.Builder();
-    GeneratedAndroidFirebaseAuth.InternalActionCodeInfoData.Builder builderData =
-        new GeneratedAndroidFirebaseAuth.InternalActionCodeInfoData.Builder();
+    GeneratedAndroidFirebaseAuth.PigeonActionCodeInfo.Builder builder =
+        new GeneratedAndroidFirebaseAuth.PigeonActionCodeInfo.Builder();
+    GeneratedAndroidFirebaseAuth.PigeonActionCodeInfoData.Builder builderData =
+        new GeneratedAndroidFirebaseAuth.PigeonActionCodeInfoData.Builder();
 
     int operation = actionCodeResult.getOperation();
 
@@ -364,10 +364,10 @@ public class PigeonParser {
     return builder.build();
   }
 
-  static GeneratedAndroidFirebaseAuth.InternalIdTokenResult parseTokenResult(
+  static GeneratedAndroidFirebaseAuth.PigeonIdTokenResult parseTokenResult(
       @NonNull GetTokenResult tokenResult) {
-    final GeneratedAndroidFirebaseAuth.InternalIdTokenResult.Builder builder =
-        new GeneratedAndroidFirebaseAuth.InternalIdTokenResult.Builder();
+    final GeneratedAndroidFirebaseAuth.PigeonIdTokenResult.Builder builder =
+        new GeneratedAndroidFirebaseAuth.PigeonIdTokenResult.Builder();
 
     builder.setToken(tokenResult.getToken());
     builder.setSignInProvider(tokenResult.getSignInProvider());

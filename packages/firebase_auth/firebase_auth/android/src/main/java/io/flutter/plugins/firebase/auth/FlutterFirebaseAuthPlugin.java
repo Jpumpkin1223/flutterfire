@@ -224,7 +224,7 @@ public class FlutterFirebaseAuthPlugin
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull String code,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalActionCodeInfo>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonActionCodeInfo>
               result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
     firebaseAuth
@@ -270,7 +270,7 @@ public class FlutterFirebaseAuthPlugin
       @NonNull String email,
       @NonNull String password,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
 
@@ -293,7 +293,7 @@ public class FlutterFirebaseAuthPlugin
   public void signInAnonymously(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
     firebaseAuth
@@ -316,7 +316,7 @@ public class FlutterFirebaseAuthPlugin
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull Map<String, Object> input,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
     AuthCredential credential = PigeonParser.getCredential(input);
@@ -344,7 +344,7 @@ public class FlutterFirebaseAuthPlugin
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull String token,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
 
@@ -369,7 +369,7 @@ public class FlutterFirebaseAuthPlugin
       @NonNull String email,
       @NonNull String password,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
     firebaseAuth
@@ -392,7 +392,7 @@ public class FlutterFirebaseAuthPlugin
       @NonNull String email,
       @NonNull String emailLink,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
     firebaseAuth
@@ -413,9 +413,9 @@ public class FlutterFirebaseAuthPlugin
   @Override
   public void signInWithProvider(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
-      @NonNull GeneratedAndroidFirebaseAuth.InternalSignInProvider signInProvider,
+      @NonNull GeneratedAndroidFirebaseAuth.PigeonSignInProvider signInProvider,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
 
@@ -464,6 +464,7 @@ public class FlutterFirebaseAuthPlugin
   }
 
   @Override
+  @SuppressWarnings("deprecation")
   public void fetchSignInMethodsForEmail(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull String email,
@@ -489,7 +490,7 @@ public class FlutterFirebaseAuthPlugin
   public void sendPasswordResetEmail(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull String email,
-      @Nullable GeneratedAndroidFirebaseAuth.InternalActionCodeSettings actionCodeSettings,
+      @Nullable GeneratedAndroidFirebaseAuth.PigeonActionCodeSettings actionCodeSettings,
       @NonNull GeneratedAndroidFirebaseAuth.VoidResult result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
 
@@ -527,7 +528,7 @@ public class FlutterFirebaseAuthPlugin
   public void sendSignInLinkToEmail(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull String email,
-      @NonNull GeneratedAndroidFirebaseAuth.InternalActionCodeSettings actionCodeSettings,
+      @NonNull GeneratedAndroidFirebaseAuth.PigeonActionCodeSettings actionCodeSettings,
       @NonNull GeneratedAndroidFirebaseAuth.VoidResult result) {
     FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
 
@@ -568,7 +569,7 @@ public class FlutterFirebaseAuthPlugin
   @Override
   public void setSettings(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
-      @NonNull GeneratedAndroidFirebaseAuth.InternalFirebaseAuthSettings settings,
+      @NonNull GeneratedAndroidFirebaseAuth.PigeonFirebaseAuthSettings settings,
       @NonNull GeneratedAndroidFirebaseAuth.VoidResult result) {
     try {
       FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
@@ -620,7 +621,7 @@ public class FlutterFirebaseAuthPlugin
   @Override
   public void verifyPhoneNumber(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
-      @NonNull GeneratedAndroidFirebaseAuth.InternalVerifyPhoneNumberRequest request,
+      @NonNull GeneratedAndroidFirebaseAuth.PigeonVerifyPhoneNumberRequest request,
       @NonNull GeneratedAndroidFirebaseAuth.Result<String> result) {
     try {
       String eventChannelName = METHOD_CHANNEL_NAME + "/phone/" + UUID.randomUUID().toString();
@@ -679,27 +680,6 @@ public class FlutterFirebaseAuthPlugin
   }
 
   @Override
-  public void revokeAccessToken(
-      @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
-      @NonNull String accessToken,
-      @NonNull GeneratedAndroidFirebaseAuth.VoidResult result) {
-    FirebaseAuth firebaseAuth = getAuthFromPigeon(app);
-
-    firebaseAuth
-        .revokeAccessToken(accessToken)
-        .addOnCompleteListener(
-            task -> {
-              if (task.isSuccessful()) {
-                result.success();
-              } else {
-                result.error(
-                    FlutterFirebaseAuthPluginException.parserExceptionToFlutter(
-                        task.getException()));
-              }
-            });
-  }
-
-  @Override
   public void initializeRecaptchaConfig(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull GeneratedAndroidFirebaseAuth.VoidResult result) {
@@ -730,7 +710,7 @@ public class FlutterFirebaseAuthPlugin
             FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
             String languageCode = firebaseAuth.getLanguageCode();
 
-            GeneratedAndroidFirebaseAuth.InternalUserDetails user =
+            GeneratedAndroidFirebaseAuth.PigeonUserDetails user =
                 firebaseUser == null ? null : PigeonParser.parseFirebaseUser(firebaseUser);
 
             if (languageCode != null) {

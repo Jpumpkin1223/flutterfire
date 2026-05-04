@@ -60,7 +60,7 @@ public class FlutterFirebaseMultiFactor
   @Override
   public void enrollPhone(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
-      @NonNull GeneratedAndroidFirebaseAuth.InternalPhoneMultiFactorAssertion assertion,
+      @NonNull GeneratedAndroidFirebaseAuth.PigeonPhoneMultiFactorAssertion assertion,
       @Nullable String displayName,
       @NonNull GeneratedAndroidFirebaseAuth.VoidResult result) {
     final MultiFactor multiFactor;
@@ -126,8 +126,7 @@ public class FlutterFirebaseMultiFactor
   public void getSession(
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<
-                  GeneratedAndroidFirebaseAuth.InternalMultiFactorSession>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonMultiFactorSession>
               result) {
     final MultiFactor multiFactor;
     try {
@@ -146,7 +145,7 @@ public class FlutterFirebaseMultiFactor
                 final String id = UUID.randomUUID().toString();
                 multiFactorSessionMap.put(id, sessionResult);
                 result.success(
-                    new GeneratedAndroidFirebaseAuth.InternalMultiFactorSession.Builder()
+                    new GeneratedAndroidFirebaseAuth.PigeonMultiFactorSession.Builder()
                         .setId(id)
                         .build());
               } else {
@@ -189,7 +188,7 @@ public class FlutterFirebaseMultiFactor
       @NonNull GeneratedAndroidFirebaseAuth.AuthPigeonFirebaseApp app,
       @NonNull
           GeneratedAndroidFirebaseAuth.Result<
-                  List<GeneratedAndroidFirebaseAuth.InternalMultiFactorInfo>>
+                  List<GeneratedAndroidFirebaseAuth.PigeonMultiFactorInfo>>
               result) {
     final MultiFactor multiFactor;
     try {
@@ -201,7 +200,7 @@ public class FlutterFirebaseMultiFactor
 
     final List<MultiFactorInfo> factors = multiFactor.getEnrolledFactors();
 
-    final List<GeneratedAndroidFirebaseAuth.InternalMultiFactorInfo> resultFactors =
+    final List<GeneratedAndroidFirebaseAuth.PigeonMultiFactorInfo> resultFactors =
         PigeonParser.multiFactorInfoToPigeon(factors);
 
     result.success(resultFactors);
@@ -210,10 +209,10 @@ public class FlutterFirebaseMultiFactor
   @Override
   public void resolveSignIn(
       @NonNull String resolverId,
-      @Nullable GeneratedAndroidFirebaseAuth.InternalPhoneMultiFactorAssertion assertion,
+      @Nullable GeneratedAndroidFirebaseAuth.PigeonPhoneMultiFactorAssertion assertion,
       @Nullable String totpAssertionId,
       @NonNull
-          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.InternalUserCredential>
+          GeneratedAndroidFirebaseAuth.Result<GeneratedAndroidFirebaseAuth.PigeonUserCredential>
               result) {
     final MultiFactorResolver resolver = multiFactorResolverMap.get(resolverId);
 
